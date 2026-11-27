@@ -523,17 +523,15 @@ const PhysicalStoreFilters: React.FC<PhysicalStoreFiltersProps> = ({
                 anchor="bottom"
                 open={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                slotProps={{
-                    paper: {
-                        role: 'dialog',
-                        'aria-modal': true,
-                        sx: {
-                            borderTopLeftRadius: '20px',
+                PaperProps={{
+                    role: 'dialog',
+                    'aria-modal': true,
+                    sx: {
+                        borderTopLeftRadius: '20px',
                         borderTopRightRadius: '20px',
                         p: 3,
                         pb: 6,
-                            backgroundColor: '#fff',
-                        },
+                        backgroundColor: '#fff',
                     },
                 }}
             >
