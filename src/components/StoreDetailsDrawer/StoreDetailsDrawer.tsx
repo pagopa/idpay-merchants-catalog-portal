@@ -345,7 +345,7 @@ export const StoreDetailsDrawer: React.FC<Props> = ({
         anchor="right"
         open={open}
         onClose={onClose}
-        slotProps={{ paper: { sx: { width, maxWidth: '100vw', overflowX: 'hidden', wordBreak: 'break-word' } } }}
+        slotProps={{ paper: { role: 'dialog', 'aria-modal': true, sx: { width, maxWidth: '100vw', overflowX: 'hidden', wordBreak: 'break-word' } } }}
       >
         {Header}
         {Content}
@@ -363,6 +363,8 @@ export const StoreDetailsDrawer: React.FC<Props> = ({
       disableDiscovery={iOS}
       slotProps={{
         paper: {
+          role: 'dialog',
+          'aria-modal': true,
           sx: {
             height: mobileHeight,
             width: '100%',
