@@ -19,6 +19,13 @@ export default defineConfig(({ mode, command, isPreview }) => {
     define: {
       __APP_CONFIG__: JSON.stringify(config),
       'process.env': {}
-    }
+    },
+    test: {
+      server: {
+        deps: {
+          inline: ['@pagopa/mui-italia'],
+        },
+      },
+    },
   }
 })

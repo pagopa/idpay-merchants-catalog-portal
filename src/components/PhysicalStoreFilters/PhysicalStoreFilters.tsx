@@ -524,6 +524,8 @@ const PhysicalStoreFilters: React.FC<PhysicalStoreFiltersProps> = ({
                 open={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
                 PaperProps={{
+                    role: 'dialog',
+                    'aria-modal': true,
                     sx: {
                         borderTopLeftRadius: '20px',
                         borderTopRightRadius: '20px',
