@@ -24,6 +24,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup Yarn
+        run: |
+          corepack enable
+          corepack prepare yarn@4.9.4 --activate
+          yarn --version
+
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -31,10 +37,7 @@ jobs:
           cache: yarn
 
       - name: Install dependencies
-        run: |
-          corepack enable
-          corepack prepare yarn@4.9.4 --activate
-          yarn install --immutable --check-cache
+        run: yarn install --immutable --check-cache
 
       - name: Test and coverage
         run: yarn test:coverage
