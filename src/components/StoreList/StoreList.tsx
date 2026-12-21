@@ -64,6 +64,7 @@ const StoreList = (json: StoreListProps) => {
   }>({})
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
+  const { onlineAction } = appConfig.copy.searchPage
   const columns = isOnline ? appConfig.tableColumns.online : appConfig.tableColumns.physical
 
   const sanitizeStore = <T extends Omit<Store, 'id'>>(store: T): T => {
@@ -332,7 +333,7 @@ const StoreList = (json: StoreListProps) => {
                   },
                 }}
               >
-                Negozio online
+                {appConfig.copy.searchPage.onlineTab ?? 'Negozio online'}
               </ButtonNaked>
             </>
           }
@@ -430,7 +431,21 @@ const StoreList = (json: StoreListProps) => {
                           const value = getStoreField(row, col.key);
                           return (
                             <TableCell key={col.key} align={col.align} sx={{ px: 3, py: 1.5 }}>
-                              {col.key === 'actions' ? (
+                              {col.key === 'actions' && isOnline && onlineAction ? (
+                                <ButtonNaked
+                                  color="primary"
+                                  onClick={() => handleOpenDrawer(row)}
+                                  sx={{
+                                    color: '#0B3EE3',
+                                    fontSize: '16px',
+                                    fontWeight: 700,
+                                    lineHeight: '21px',
+                                    letterSpacing: '0.3px',
+                                  }}
+                                >
+                                  {onlineAction}
+                                </ButtonNaked>
+                              ) : col.key === 'actions' ? (
                                 <IconButton aria-label="Mostra dettagli" size="small" sx={{ width: 28, height: 28 }} onClick={() => handleOpenDrawer(row)}>
                                   <ArrowForwardIosIcon sx={{ fontSize: 14, color: '#0B3EE3' }} />
                                 </IconButton>

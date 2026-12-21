@@ -1,6 +1,6 @@
 {
   "initiativeName": "bonusvalore",
-  "initiativeId": "68dd003ccce8c534d1da22bc",
+  "initiativeId": "6b080982eb902584cac87ba1",
   "tableColumns": {
     "physical": [
       {
@@ -36,21 +36,14 @@
       {
         "key": "franchiseName",
         "label": "Esercente",
-        "width": "40%",
-        "sortable": true,
-        "align": "left"
-      },
-      {
-        "key": "website",
-        "label": "URL",
-        "width": "53%",
+        "width": "70%",
         "sortable": true,
         "align": "left"
       },
       {
         "key": "actions",
         "label": "",
-        "width": "7%",
+        "width": "30%",
         "sortable": false,
         "align": "right"
       }
@@ -58,8 +51,17 @@
   },
   "copy": {
     "searchPage": {
-      "title": "Cerca un negozio",
-      "description": "Puoi usare il tuo Bonus Valore nei negozi fisici e online\nche aderiscono all’iniziativa.\nLa lista è in aggiornamento."
+      "title": "Cerca un punto vendita",
+      "description": "Puoi usare il tuo Bonus Valore nei punti vendita fisici e online che\naderiscono all’iniziativa.",
+      "mobileDescription": "Puoi usare il tuo Bonus Valore nei negozi fisici e online che aderiscono all’iniziativa.",
+      "merchantFilter": "Nome esercente",
+      "onlineTab": "Online",
+      "onlineAction": "Visita il sito",
+      "mobilePhysicalAction": "Mostra contatti"
+    },
+    "ioBanner": {
+      "title": "Hai la Carta Giovani Nazionale?",
+      "description": "Ti serve per richiedere il Bonus Valore e ti dà sconti e opportunità per cultura, sport, viaggi e formazione. Attivala gratis in app IO, dalla sezione Portafoglio."
     },
     "realizationPrefix": "Il Bonus Valore è realizzato tramite"
   }
