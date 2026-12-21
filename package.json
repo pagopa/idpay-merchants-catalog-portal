@@ -57,6 +57,7 @@
     "@typescript-eslint/parser": "^8.35.1",
     "@vitejs/plugin-react": "^4.4.1",
     "babel-jest": "^30.0.4",
+    "baseline-browser-mapping": "^2.11.46",
     "eslint": "^9.25.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-import": "^2.26.0",
