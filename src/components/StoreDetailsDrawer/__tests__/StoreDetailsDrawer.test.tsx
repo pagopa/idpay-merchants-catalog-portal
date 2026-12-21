@@ -9,6 +9,18 @@ describe('StoreDetailsDrawer', () => {
   });
   afterEach(() => { jest.restoreAllMocks(); jest.useRealTimers(); });
 
+  it('copies only the address and resets the confirmation after two seconds', async () => {
+    jest.useFakeTimers();
+    render(<StoreDetailsDrawer open onClose={jest.fn()} store={physicalStore} />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copia indirizzo' }));
+    });
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('Via Roma, 10, 20100 Milano MI');
+    expect(screen.getByRole('button', { name: 'Indirizzo copiato' })).toBeVisible();
+    act(() => { jest.advanceTimersByTime(2000); });
+    expect(screen.getByRole('button', { name: 'Copia indirizzo' })).toBeVisible();
+  });
+
   it('copies a physical address without optional contacts or street number', () => {
     render(<StoreDetailsDrawer open onClose={jest.fn()} store={{ ...physicalStore, streetNumber: undefined, website: undefined, channelPhone: undefined }} />);
     fireEvent.click(screen.getByRole('button', { name: 'Copia informazioni' }));
