@@ -1,3 +1,4 @@
+import { appConfig } from '../../config/app';
 import { Box, Typography, Button } from '@mui/material';
 import phonePreview from '../../assets/io-app.png';
 import { useIsMobile } from '../../hooks/useIsMobile';
@@ -5,6 +6,10 @@ import { useMediaQuery } from '@mui/system';
 
 export const IOFeaturesBanner = () => {
   const isMobile = useIsMobile()
+  const banner = appConfig.copy.ioBanner ?? {
+    title: 'Scopri le funzionalità di IO',
+    description: 'Con IO ricevi comunicazioni dagli enti pubblici, aggiungi i tuoi documenti personali, ottieni bonus e sconti, paghi e firmi in digitale.\nTutto sull’app IO.',
+  };
   const isTablet = useMediaQuery('(min-width:640px) and (max-width:899px)');
 
   if (isMobile) {
@@ -38,7 +43,7 @@ export const IOFeaturesBanner = () => {
               mb={1.5}
               sx={{ lineHeight: 1.3 }}
             >
-              Scopri le funzionalità di IO
+              {banner.title}
             </Typography>
 
             <Typography
@@ -47,7 +52,7 @@ export const IOFeaturesBanner = () => {
                 mb={8}
                 sx={{ lineHeight: 1.5, whiteSpace: 'pre-line' }}
             >
-                {`Con IO ricevi comunicazioni dagli enti pubblici, aggiungi i tuoi documenti personali, ottieni bonus e sconti, paghi e firmi in digitale.\nTutto sull’app IO.`}
+                {banner.description}
             </Typography>
           </Box>
 
@@ -109,7 +114,7 @@ export const IOFeaturesBanner = () => {
         >
           <Box>
             <Typography variant="h6" fontWeight={700} mb={2} color="#000">
-              Scopri le funzionalità di IO
+              {banner.title}
             </Typography>
             <Typography
                 variant="body1"
@@ -117,7 +122,7 @@ export const IOFeaturesBanner = () => {
                 mb={3}
                 sx={{ whiteSpace: 'pre-line' }}
             >
-                {`Con IO ricevi comunicazioni dagli enti pubblici, aggiungi i tuoi documenti personali, ottieni bonus e sconti, paghi e firmi in digitale.\nTutto sull’app IO.`}
+                {banner.description}
             </Typography>
           </Box>
 

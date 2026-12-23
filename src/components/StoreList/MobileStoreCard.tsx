@@ -12,6 +12,7 @@ interface MobileStoreCardProps {
 }
 
 const MobileStoreCard = ({ store, isOnline, onClick }: MobileStoreCardProps) => {
+  const { onlineAction, mobilePhysicalAction } = appConfig.copy.searchPage
   const columns = isOnline ? appConfig.tableColumns.online : appConfig.tableColumns.physical;
 
   return (
@@ -36,7 +37,7 @@ const MobileStoreCard = ({ store, isOnline, onClick }: MobileStoreCardProps) => 
 
         {columns.some(col => col.key === 'actions') && <Box sx={{ display: 'flex', justifyContent: 'flex-start' }}>
           <ButtonNaked
-            variant="text"
+            color="primary"
             endIcon={<ArrowForwardIosIcon sx={{ fontSize: 14 }} />}
             onClick={onClick}
             sx={{
@@ -50,7 +51,7 @@ const MobileStoreCard = ({ store, isOnline, onClick }: MobileStoreCardProps) => 
               },
             }}
           >
-            Mostra dettagli
+            {(isOnline ? onlineAction : mobilePhysicalAction) ?? 'Mostra dettagli'}
           </ButtonNaked>
         </Box>}
       </CardContent>

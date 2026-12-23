@@ -5,7 +5,9 @@ import {
   Alert,
 } from '@mui/material'
 import CloseIcon from '@mui/icons-material/Close'
-import { CopyToClipboardButton, theme } from '@pagopa/mui-italia'
+import { MIIconButton, theme } from '@pagopa/mui-italia'
+import ContentCopyIcon from '@mui/icons-material/ContentCopy'
+import CheckIcon from '@mui/icons-material/Check'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import type { Store, PhysicalStore, OnlineStore } from '../StoreList/StoreList'
 import PlaceIcon from '@mui/icons-material/Place'
@@ -21,6 +23,34 @@ type Props = {
   width?: number | string
   mobileHeight?: number | string
   forceMode?: 'drawer' | 'swipeable'
+}
+
+const CopyAddressButton = ({ address }: { address: string }) => {
+  const [copied, setCopied] = useState(false)
+  const timer = React.useRef<ReturnType<typeof setTimeout>>()
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(address)
+      clearTimeout(timer.current)
+      setCopied(true)
+      timer.current = setTimeout(() => setCopied(false), 2000)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  return (
+    <MIIconButton
+      aria-label={copied ? 'Indirizzo copiato' : 'Copia indirizzo'}
+      onClick={copyAddress}
+      sx={{ flexShrink: 0 }}
+    >
+      {copied ? <CheckIcon color="success" fontSize="small" /> : <ContentCopyIcon fontSize="small" />}
+    </MIIconButton>
+  )
 }
 
 const truncatedTextSx = {
@@ -235,10 +265,7 @@ export const StoreDetailsDrawer: React.FC<Props> = ({
                 text={physicalStoreAddress}
               />
             </Box>
-            <CopyToClipboardButton
-              value={physicalStoreAddress ?? ''}
-              sx={{ flexShrink: 0 }}
-            />
+            <CopyAddressButton address={physicalStoreAddress ?? ''} />
           </Box>
         </Box>
       )}
