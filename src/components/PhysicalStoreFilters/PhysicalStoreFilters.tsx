@@ -13,6 +13,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search'
 import FilterAlt from '@mui/icons-material/FilterAlt'
 import CloseIcon from '@mui/icons-material/Close'
+import { appConfig } from '../../config/app'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import type { PhysicalStore } from '../StoreList/StoreList'
 import provinceData from "../../assets/province.json";
@@ -299,7 +300,7 @@ const PhysicalStoreFilters: React.FC<PhysicalStoreFiltersProps> = ({
             renderInput={(params) => (
                 <TextField
                     {...params}
-                    label="Esercente"
+                    label={isMobile ? 'Esercente' : appConfig.copy.searchPage.merchantFilter ?? 'Esercente'}
                     variant="outlined"
                     size="small"
                     fullWidth

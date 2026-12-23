@@ -15,7 +15,16 @@ export type InitiativeConfig = {
   initiativeId: string;
   tableColumns: { physical: TableColumn[]; online: TableColumn[] };
   copy: {
-    searchPage: { title: string; description: string };
+    searchPage: {
+      title: string;
+      description: string;
+      mobileDescription?: string;
+      merchantFilter?: string;
+      onlineTab?: string;
+      onlineAction?: string;
+      mobilePhysicalAction?: string;
+    };
+    ioBanner?: { title: string; description: string };
     realizationPrefix: string;
   };
 };

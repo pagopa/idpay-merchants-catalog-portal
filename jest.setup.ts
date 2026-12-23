@@ -1,13 +1,7 @@
 import "@testing-library/jest-dom";
-import { TextEncoder, TextDecoder } from "util";
+import { TextEncoder, TextDecoder } from "node:util";
 import type { ReactNode } from "react";
 import { getAppConfig } from "./src/config/initiative";
-
-type MockButtonProps = {
-  onClick?: () => void;
-  disabled?: boolean;
-  children?: ReactNode;
-};
 
 type MockFooterLink = {
   label: string;
@@ -35,16 +29,10 @@ jest.mock("@pagopa/mui-italia", () => {
   const React = jest.requireActual("react");
   const { createTheme } = jest.requireActual("@mui/material/styles");
 
-  const renderButton = (props: MockButtonProps) => React.createElement(
-    "button",
-    { type: "button", onClick: props.onClick, disabled: props.disabled },
-    props.children,
-  );
-
   return {
     theme: createTheme(),
-    ButtonNaked: renderButton,
-    CopyToClipboardButton: renderButton,
+    ButtonNaked: jest.requireActual("@pagopa/mui-italia/components/ButtonNaked").ButtonNaked,
+    MIIconButton: jest.requireActual("@mui/material/IconButton").default,
     HeaderAccount: () => React.createElement("header"),
     FooterPostLogin: (props: MockFooterPostLoginProps) => React.createElement(
       "footer",

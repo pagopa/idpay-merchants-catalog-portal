@@ -13,6 +13,16 @@ describe('getAppConfig', () => {
     },
   );
 
+  it('omits the website column only for Bonus Valore online stores', () => {
+    const valore = getAppConfig('bonusvalore', false).tableColumns;
+    expect(valore.online.map(col => col.key)).toEqual(['franchiseName', 'actions']);
+    for (const initiative of ['bonusdecoder', 'bonuselettrodomestici']) {
+      const columns = getAppConfig(initiative, false).tableColumns;
+      expect(columns.physical).toEqual(valore.physical);
+      expect(columns.online.map(col => col.key)).toEqual(['franchiseName', 'website', 'actions']);
+    }
+  });
+
   it('defaults to bonusdecoder only in development', () => {
     expect(getAppConfig(undefined, true).initiative).toBe('bonusdecoder');
     expect(() => getAppConfig(undefined, false)).toThrow('VITE_INITIATIVE');

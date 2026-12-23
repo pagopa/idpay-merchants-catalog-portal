@@ -1,0 +1,20 @@
+[
+  {
+    "id": "valore-physical-demo",
+    "type": "PHYSICAL",
+    "franchiseName": "DEMO Bonus Valore - Negozio Roma",
+    "address": "Via Demo Valore",
+    "streetNumber": "12",
+    "city": "Roma",
+    "region": "Lazio",
+    "province": "RM",
+    "zipCode": "00100",
+    "channelPhone": "0600000000"
+  },
+  {
+    "id": "valore-online-demo",
+    "type": "ONLINE",
+    "franchiseName": "DEMO Bonus Valore - Shop Online",
+    "website": "https://example.com/valore/online"
+  }
+]
